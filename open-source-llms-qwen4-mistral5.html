@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An analysis of the December 2026 open-weight LLM launches—Alibaba's Qwen4-35B-A3B and Mistral AI's Mistral 5 Flash and Nano—how they compare against closed frontier models, and what they mean for end-user freedom.">
+    <title>Open Source Strikes Back: How Qwen 4 and Mistral 5 Close the Gap on Big AI</title>
+
+    <style>
+        body {
+            font-family: "Lucida Console", Monaco, monospace;
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 600px;
+            padding: 20px;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: #222;
+            line-height: 1.2;
+        }
+
+        .dek {
+            margin: 0 0 10px;
+            color: #555;
+        }
+
+        .meta {
+            margin-bottom: 30px;
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        .back-link {
+            display: block;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            text-decoration: none;
+            color: #007bff;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-content {
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+
+        .post-content p {
+            margin-bottom: 1.5em;
+        }
+
+        .post-content h2 {
+            font-size: 1.5em;
+            margin-top: 2em;
+            margin-bottom: 1em;
+            color: #333;
+        }
+
+        .post-content h3 {
+            font-size: 1.15em;
+            margin-top: 1.8em;
+            margin-bottom: 0.8em;
+            color: #333;
+        }
+
+        .post-content code {
+            font-family: "Lucida Console", Monaco, monospace;
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .post-content pre {
+            background-color: #eee;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85em;
+        }
+
+        .post-content pre code {
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .post-content ul {
+            margin-bottom: 1.5em;
+        }
+
+        .post-content li {
+            margin-bottom: 0.6em;
+        }
+
+        .post-content sup a {
+            text-decoration: none;
+            font-size: 0.75em;
+            color: #007bff;
+        }
+
+        .table-wrap {
+            margin: 20px 0 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75em;
+        }
+
+        caption {
+            padding: 0 0 8px;
+            color: #777;
+            text-align: left;
+            font-size: 0.85em;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #eee;
+            color: #333;
+        }
+
+        .note, .source-note {
+            font-size: 0.75em;
+            color: #777;
+        }
+
+        .source-list {
+            padding-left: 22px;
+            font-size: 0.8em;
+        }
+        .source-list li {
+            margin-bottom: 8px;
+        }
+        .source-list a {
+            color: #007bff;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .source-list a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            text-align: center;
+        }
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-link">&larr; Back to home</a>
+        <h1>Open Source Strikes Back: How Qwen 4 and Mistral 5 Close the Gap on Big AI</h1>
+        <p class="dek">Within two weeks in December 2026, Alibaba and Mistral AI released open-weight models with 1-million-token context windows, native multimodality, and sparse Mixture-of-Experts efficiency. They do not dethrone the largest closed models—but they change who holds the leverage.</p>
+        <p class="meta">Published December 19, 2026 · Open-weight releases, benchmarks, and local-AI economics</p>
+    </header>
+
+    <article class="post-content">
+        <p>For most of the last three years, the AI market followed a predictable script: closed labs shipped a headline feature—long context, native vision, agentic tool use, reasoning effort controls—and open-weight models spent the next year trying to catch up on smaller benchmarks while remaining awkward to deploy at home.</p>
+
+        <p>The first three weeks of December 2026 quietly broke that script. First, Alibaba's Qwen team published <strong>Qwen4-35B-A3B</strong> on December 3–4 under an Apache 2.0 license, bringing a natively multimodal, 1-million-token Mixture-of-Experts (MoE) model down to a footprint that fits on consumer hardware.<sup><a href="#src-1">[1]</a></sup> Then, on December 17, Mistral AI—working closely with NVIDIA and the Nemotron Coalition—launched the preview of its <strong>Mistral 5</strong> family (nicknamed the "NemoChonks"): <strong>Mistral 5 Flash</strong> and <strong>Mistral 5 Nano</strong>.<sup><a href="#src-2">[2]</a></sup></p>
+
+        <p>Neither release magically erases the lead of top proprietary models. What they do is arguably more important for everyday developers and end users: they raise the baseline of what you can download, audit, customize, and run without asking a cloud vendor for permission.</p>
+
+        <h2>What actually launched this month</h2>
+
+        <p>Although both releases landed within a fortnight of each other and share two headline traits—sparse MoE routing and a native <strong>1-million-token context window</strong>—they target different points on the hardware curve.</p>
+
+        <h3>Qwen4-35B-A3B: built for the desktop and the edge</h3>
+        <p>Alibaba rolled out its proprietary <code>Qwen4-Max</code> via API in mid-November, then followed up on December 3–4 with the first open-weight entry in the fourth generation: <code>Qwen/Qwen4-35B-A3B</code>.<sup><a href="#src-1">[1]</a></sup> Its design is aggressively efficiency-minded:</p>
+        <ul>
+            <li><strong>Sparse active footprint:</strong> 35 billion total main parameters, with only <strong>~3B to 3.8B active parameters per token</strong>, paired with a ~20B sparse N-gram embedding ("engram") lookup table and a ~2B multi-token prediction (MTP) module.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-5">[5]</a></sup></li>
+            <li><strong>Hybrid attention for 1M context:</strong> Combines <em>Gated DeltaNet</em> linear attention with <em>Qwen Sparse Attention</em> so long-context inference does not immediately blow up KV-cache memory.<sup><a href="#src-1">[1]</a></sup></li>
+            <li><strong>Native multimodality:</strong> Accepts text, images, and video natively out of the box.<sup><a href="#src-1">[1]</a></sup></li>
+            <li><strong>Permissive licensing:</strong> Full <strong>Apache 2.0</strong>, with official BF16 and FP8 checkpoints on Hugging Face and rapid GGUF support for <code>llama.cpp</code> and Ollama.<sup><a href="#src-1">[1]</a></sup><sup><a href="#src-5">[5]</a></sup></li>
+        </ul>
+
+        <h3>Mistral 5 Flash and Nano: open-weight firepower for servers</h3>
+        <p>Two weeks later, on December 17, Mistral AI dropped two preview models co-pretrained with NVIDIA on the DSX AI Factory platform and post-trained by Mistral. Both accept text and images, handle 1 million tokens of context, and expose configurable reasoning effort (<code>Low</code>, <code>High</code>, and <code>Max</code>):<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-3">[3]</a></sup></p>
+        <ul>
+            <li><strong>Mistral 5 Nano (95.2B total / 6.7B active):</strong> Built for high-throughput, token-heavy agentic workloads and sized to run efficiently on a <strong>single NVIDIA H100 or H200 GPU</strong>.<sup><a href="#src-2">[2]</a></sup></li>
+            <li><strong>Mistral 5 Flash (422.1B total / 24.1B active):</strong> A heavy-duty coding and multi-step agent model designed for multi-GPU enterprise nodes (e.g., 8x H100, 4x H200, or 2x B200).<sup><a href="#src-2">[2]</a></sup></li>
+        </ul>
+
+        <div class="table-wrap">
+            <table>
+                <caption>December 2026 open-weight launches at a glance</caption>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Release Date</th>
+                        <th>Total / Active Params</th>
+                        <th>Modalities &amp; Context</th>
+                        <th>License</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Qwen4-35B-A3B</strong></td>
+                        <td>Dec 3–4, 2026</td>
+                        <td>35B / ~3–3.8B<br>(+20B N-gram table)</td>
+                        <td>Text, image, video · 1M tokens</td>
+                        <td>Apache 2.0<sup><a href="#src-1">[1]</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mistral 5 Nano</strong></td>
+                        <td>Dec 17, 2026</td>
+                        <td>95.2B / 6.7B</td>
+                        <td>Text, image · 1M tokens</td>
+                        <td>Mistral Ecosystem Open-Weight 5<sup><a href="#src-2">[2]</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mistral 5 Flash</strong></td>
+                        <td>Dec 17, 2026</td>
+                        <td>422.1B / 24.1B</td>
+                        <td>Text, image · 1M tokens</td>
+                        <td>Mistral Ecosystem Open-Weight 5<sup><a href="#src-2">[2]</a></sup></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Note: Larger open-weight Qwen 4 checkpoints (such as referenced 27B dense or 122B configurations) had not been published as of December 19, 2026; Qwen4-35B-A3B is the first open release in the family.</p>
+
+        <h2>How they compare against closed frontier models</h2>
+
+        <p>Honest comparison matters here. Open-weight enthusiasts sometimes claim the gap with proprietary models is "gone," while closed-lab marketers imply open weights are toys. The late-2026 numbers support neither extreme.</p>
+
+        <p>On composite frontier benchmarks like the <strong>Artificial Analysis Intelligence Index</strong> (which aggregates hard reasoning, coding, science, and knowledge-work evaluations at max effort), closed flagships still occupy the ceiling: Anthropic's <strong>Claude Fable 5.2</strong> leads around <strong>65</strong>, OpenAI's <strong>GPT-6.3 Astra</strong> lands around <strong>61–62</strong>, and Google's <strong>Gemini 4 Neon / Carbon</strong> sit near <strong>60–61</strong>, with mid-high workhorses like <strong>Claude Sonnet 5.5</strong> and <strong>GPT-6.2 Sol</strong> around <strong>54–57</strong>.<sup><a href="#src-3">[3]</a></sup></p>
+
+        <p>Against that yardstick, <strong>Mistral 5 Flash</strong> posts roughly <strong>40</strong> (40.4 on v5.0.1), <strong>Mistral 5 Nano</strong> scores <strong>36</strong>, and the much smaller <strong>Qwen4-35B-A3B</strong> scores <strong>25</strong>—making Qwen4 one of the strongest sub-150B models available while leaving a real gap to the heaviest closed flagships.<sup><a href="#src-3">[3]</a></sup><sup><a href="#src-4">[4]</a></sup></p>
+
+        <div class="table-wrap">
+            <table>
+                <caption>Open-weight December 2026 launches vs. closed model tiers (late 2026)</caption>
+                <thead>
+                    <tr>
+                        <th>Model / Tier</th>
+                        <th>AA Intelligence Index</th>
+                        <th>Typical API Cost (per 1M tokens)</th>
+                        <th>Self-Hosting?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Closed Flagships</strong><br>(Claude Fable 5.2, GPT-6.3 Astra, Gemini 4 Neon)</td>
+                        <td>~60–65</td>
+                        <td>$8–$40 flagship tier;<br>$2–$8 balanced tier<sup><a href="#src-3">[3]</a></sup></td>
+                        <td>No (cloud API only)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Closed Mid / Economy</strong><br>(Sonnet 5.5, GPT-6.2 Sol, Flash / Haiku tiers)</td>
+                        <td>~35–57</td>
+                        <td>$0.20–$8.00 depending on tier<sup><a href="#src-3">[3]</a></sup></td>
+                        <td>No (cloud API only)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mistral 5 Flash</strong> (open weights)</td>
+                        <td>~40.4<sup><a href="#src-3">[3]</a></sup></td>
+                        <td>~$0.21 input<sup><a href="#src-4">[4]</a></sup></td>
+                        <td>Yes (multi-GPU server: 8x H100 / 4x H200 / 2x B200)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mistral 5 Nano</strong> (open weights)</td>
+                        <td>~36.0<sup><a href="#src-3">[3]</a></sup></td>
+                        <td>~$0.105 input<sup><a href="#src-4">[4]</a></sup></td>
+                        <td>Yes (1x H100 or H200 GPU)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Qwen4-35B-A3B</strong> (open weights)</td>
+                        <td>~25<sup><a href="#src-3">[3]</a></sup></td>
+                        <td>~$0.02–$0.06 input;<br>$0.15–$0.36 output<sup><a href="#src-4">[4]</a></sup></td>
+                        <td>Yes (single consumer GPU or 24GB+ Mac)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Scores reflect Artificial Analysis Intelligence Index reporting as of mid-December 2026. Closed API ranges reflect standard vs. max-reasoning list tiers; dynamic "thinking tokens" can push effective per-task costs significantly higher on closed reasoning models.</p>
+
+        <p>Yet composite index scores only tell half the story. Look closer at specific practical tasks and unit economics, and the comparison shifts dramatically:</p>
+
+        <ul>
+            <li><strong>Targeted coding and academic reasoning:</strong> Qwen4-35B-A3B hits <strong>86.9%–87.1% on GPQA-Diamond</strong>, <strong>84.9% on MMLU-Pro</strong>, and <strong>61.8 on DeepSWE v1.1</strong> in official full-context evaluations—numbers that would have looked like frontier closed-model scores not long ago, delivered by a model activating barely 3 billion parameters per token.<sup><a href="#src-1">[1]</a></sup> Meanwhile, Mistral reports that <strong>Mistral 5 Flash resolves 77%</strong> of held-out pull requests from its own internal monorepo, and <strong>Mistral 5 Nano</strong> matches lightweight commercial rivals like Claude Haiku variants while staying open-weight.<sup><a href="#src-2">[2]</a></sup></li>
+            <li><strong>Intelligence per dollar:</strong> Running high-volume agent loops, log triage, document extraction, or codebase indexing on flagship closed APIs burns cash quickly—especially when hidden reasoning tokens multiply output volume. At <strong>$0.02–$0.21 per million input tokens</strong> on hosted endpoints (or zero marginal token fees when self-hosted), Qwen 4 and Mistral 5 turn 1-million-token workflows from a luxury into an everyday utility.<sup><a href="#src-4">[4]</a></sup></li>
+            <li><strong>Where closed models still win:</strong> When a single query is worth ten dollars—deep architectural debugging, novel research synthesis, or complex multi-hour enterprise planning—a 20-to-30-point gap on frontier reasoning still matters. Closed labs are not obsolete; they are simply being pushed upmarket into genuinely hard problems.</li>
+        </ul>
+
+        <h2>What this means for end-user freedom</h2>
+
+        <p>The debate between open and closed AI is often framed around benchmark leaderboards, as if the only question were which model scores two points higher on a math exam. For end users, developers, and small businesses, the deeper shift is about <strong>sovereignty and control</strong>.</p>
+
+        <h3>1. True local privacy on normal hardware</h3>
+        <p>Because <code>Qwen4-35B-A3B</code> activates only ~3B parameters per token and stores its 20B N-gram lookup table in a structure that runtimes like <code>llama.cpp</code> can memory-map straight from an NVMe SSD, it brings million-token multimodal AI down to machines regular people actually own.<sup><a href="#src-5">[5]</a></sup></p>
+
+        <div class="table-wrap">
+            <table>
+                <caption>Approximate local memory requirements for Qwen4-35B-A3B (GGUF)</caption>
+                <thead>
+                    <tr>
+                        <th>Quantization</th>
+                        <th>Total Memory (VRAM + RAM)</th>
+                        <th>Example Hardware</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2-bit (<code>IQ2_XXS</code>)</td>
+                        <td>11 GB – 16 GB</td>
+                        <td>12 GB desktop GPUs (e.g., RTX 3060 / 4060) or 16 GB laptops<sup><a href="#src-5">[5]</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td>3-bit (<code>Q3_K_XL</code>)</td>
+                        <td>17 GB – 19 GB</td>
+                        <td>16 GB VRAM GPUs with RAM spillover, or 24 GB Apple Silicon Macs<sup><a href="#src-5">[5]</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td>4-bit (<code>Q4_K_XL</code> / <code>IQ4_XS</code>)</td>
+                        <td>21 GB – 25 GB</td>
+                        <td>24 GB GPUs (RTX 4090, RX 7900 XTX) or 24 GB–32 GB unified-memory Macs<sup><a href="#src-5">[5]</a></sup></td>
+                    </tr>
+                    <tr>
+                        <td>8-bit / FP8</td>
+                        <td>41 GB+</td>
+                        <td>Multi-GPU workstations or 64 GB+ unified-memory systems<sup><a href="#src-5">[5]</a></sup></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Streaming the N-gram table via <code>mmap</code> from a fast NVMe SSD can cut active VRAM/RAM pressure by roughly 30%. Pushing context far beyond 32K–128K requires additional memory or KV-cache quantization.</p>
+
+        <p>Running a model locally with <code>llama-server</code> or Ollama means tax records, medical notes, private repositories, and legal drafts never leave your disk—and work on an airplane with Wi-Fi turned off:</p>
+
+        <pre><code>llama-server \
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+  --ctx-size 65536 \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0</code></pre>
+
+        <h3>2. Immunity to silent swaps, deprecations, and policy whiplash</h3>
+        <p>Anyone who has built workflows on closed APIs knows the frustration of rented intelligence. A provider updates weights behind a stable model name, tightens a refusal boundary that breaks benign edge cases, changes rate limits during peak hours, or announces a six-month deprecation notice for the exact checkpoint your prompts rely on. When the weights live on your own storage, <strong>a working tool stays working</strong>. Nobody can remotely lobotomize it, throttle your tokens, or turn it off.</p>
+
+        <h3>3. Real customization instead of prompt gymnastics</h3>
+        <p>Closed models force users to bend their work around a single general-purpose personality. Open weights let individuals, labs, and startups fine-tune LoRAs for niche programming languages, regional dialects, internal documentation, or specific tool-calling formats—and swap quantization, sampling, or inference engines (<code>vLLM</code>, <code>llama.cpp</code>, Ollama, Unsloth) at will. No single company decides what your software is allowed to integrate with.</p>
+
+        <h3>4. A competitive ceiling on closed-model pricing</h3>
+        <p>Even if you never download a single gigabyte of model weights, open releases protect you. Every time an open-weight model crosses a new capability threshold—first basic chat, then decent code, now 1-million-token multimodal agents—it compresses what closed labs can charge for everything below the absolute bleeding edge. Closed providers have to earn their margin on frontier intelligence rather than lock-in.</p>
+
+        <h2>The fine print: "open weights" is not utopia</h2>
+
+        <p>More freedom does not mean zero tradeoffs, and the December 2026 launches highlight two caveats that deserve clear eyes:</p>
+
+        <ul>
+            <li><strong>Watch the license, not just the headline:</strong> Qwen4-35B-A3B ships under standard <strong>Apache 2.0</strong>, which grants broad commercial and modification rights without revenue gates.<sup><a href="#src-1">[1]</a></sup> Mistral 5, by contrast, introduces the <strong>Mistral Ecosystem Open-Weight 5 License</strong> (a modified MIT license): it is free for individuals, researchers, startups, and most companies, but requires a separate commercial agreement for organizations with <strong>over $1 billion in annual revenue</strong> or anyone reselling the models as a hosted Model-as-a-Service.<sup><a href="#src-2">[2]</a></sup><sup><a href="#src-6">[6]</a></sup> For end users and small teams, that barely changes day-to-day freedom—but it is a reminder that "open weight" is increasingly a spectrum rather than a binary.</li>
+            <li><strong>Open weights are still not full open source:</strong> Neither Alibaba nor Mistral publishes the complete pre-training datasets or full reproducible training pipelines. And while Qwen4-35B-A3B runs on consumer hardware, Mistral 5 Flash's 422B parameter footprint still belongs to datacenter GPUs. Freedom for an individual user depends heavily on whether weights remain small and sparse enough to run outside a hyperscaler rack.</li>
+        </ul>
+
+        <h2>Bottom line: owning the floor</h2>
+
+        <p>Closed frontier models will likely keep winning the hardest reasoning benchmarks for the foreseeable future; the capital pouring into frontier training runs makes sure of that. But most real-world work—writing and reviewing code, searching long documents, automating personal workflows, analyzing images and video privately—does not require the absolute #1 model on Earth. It requires a model that is fast, capable, affordable, and yours.</p>
+
+        <p>Between Qwen4-35B-A3B bringing Apache-licensed, million-token multimodality to desktop hardware and Mistral 5 bringing high-efficiency agentic firepower to self-hosted servers, December 2026 just moved the open floor sharply upward. You can still rent the frontier when you need it—you just no longer have to rent everything else.</p>
+
+        <h2>Sources and notes</h2>
+        <p class="source-note">Model specifications, release dates, and benchmark figures reflect public disclosures and independent leaderboard tracking available as of December 19, 2026. Hardware memory ranges depend on quantization format, context length, and KV-cache settings.</p>
+        <ol class="source-list">
+            <li id="src-1"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face — Qwen/Qwen4-35B-A3B model card, architecture details, benchmarks, and Apache 2.0 license</a>, December 2026.</li>
+            <li id="src-2"><a href="https://mistral.ai/news" target="_blank" rel="noopener">Mistral AI — Mistral 5 ("NemoChonks") preview release announcement: Mistral 5 Flash and Mistral 5 Nano</a>, December 17, 2026.</li>
+            <li id="src-3"><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis — Intelligence Index scores and model comparisons (Mistral 5, Qwen4-35B-A3B, Claude, GPT-6, Gemini 4)</a>, December 2026.</li>
+            <li id="src-4"><a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter — Hosted API pricing and context specifications for Qwen4-35B-A3B and Mistral 5 preview endpoints</a>, December 2026.</li>
+            <li id="src-5"><a href="https://docs.unsloth.ai/" target="_blank" rel="noopener">Unsloth / llama.cpp documentation — Qwen4-35B-A3B GGUF quantization memory requirements and NVMe N-gram offloading</a>, December 2026.</li>
+            <li id="src-6"><a href="https://huggingface.co/mistralai" target="_blank" rel="noopener">Mistral AI on Hugging Face — Mistral Ecosystem Open-Weight 5 License terms ($1B annual revenue and MaaS clauses)</a>, December 2026.</li>
+        </ol>
+    </article>
+
+    <footer>
+        <p>Socials: <a href="https://github.com/Jorge346" target="_blank" rel="noopener">@Github</a> | <a href="https://x.com/destruines" target="_blank" rel="noopener">@destruines</a></p>
+    </footer>
+
+</body>
+</html>
